@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaign Heirlooms — Turn Your D&amp;D Campaign Into a Museum-Grade Book</title>
+<meta name="description" content="A wedding album for an adventure that never physically happened—but genuinely mattered. Bespoke D&amp;D campaign chronicles crafted strictly from your party's real notes, quotes, maps, and art. Zero AI artwork.">
+<style>
+  :root {
+    --navy: #111A25;
+    --navy-soft: #1B2A3C;
+    --cream: #FAF6EE;
+    --paper: #F3ECE0;
+    --card: #FFFDF8;
+    --ink: #1E1A16;
+    --muted: #625546;
+    --gold: #B68E42;
+    --gold-light: #DFBE74;
+    --crimson: #7F2B25;
+    --border: #DDD0B6;
+    --serif: "Baskerville", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--serif);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+
+  /* Top Holiday / Seasonal Banner */
+  .top-ribbon {
+    background: var(--crimson);
+    color: #FBF5E8;
+    text-align: center;
+    padding: 10px 16px;
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: 0.01em;
+  }
+  .top-ribbon strong { color: #FCE1A2; }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(17, 26, 37, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(182, 142, 66, 0.35);
+    color: #F4E9D2;
+  }
+  .nav-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border: 1.2px solid var(--gold-light);
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    color: var(--gold-light);
+    border-radius: 2px;
+  }
+  .brand-name {
+    font-size: 16px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #F6E9C9;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+  }
+  nav a {
+    text-decoration: none;
+    color: #DDD0B4;
+    transition: color .15s;
+  }
+  nav a:hover { color: var(--gold-light); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 3px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: transform .14s ease, box-shadow .14s ease, background .14s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-gold {
+    background: linear-gradient(180deg, #D5AE5D 0%, #B48A3B 100%);
+    color: #111821;
+    box-shadow: 0 6px 20px rgba(182, 142, 66, 0.28);
+  }
+  .btn-gold:hover { background: linear-gradient(180deg, #DFBE74 0%, #C09544 100%); }
+  .btn-navy {
+    background: var(--navy);
+    color: #F7ECDA;
+    border-color: var(--gold);
+  }
+  .btn-navy:hover { background: var(--navy-soft); }
+  .btn-outline {
+    background: transparent;
+    color: #F4E9D2;
+    border-color: rgba(223, 190, 116, 0.55);
+  }
+  .btn-outline:hover { border-color: var(--gold-light); background: rgba(223, 190, 116, 0.08); }
+  .btn-outline-dark {
+    background: transparent;
+    color: var(--navy);
+    border-color: var(--navy);
+  }
+  .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+  /* Hero */
+  .hero {
+    background: radial-gradient(circle at 72% 40%, #1D2E42 0%, #111A25 65%, #0B121B 100%);
+    color: #F5ECDC;
+    padding: 72px 24px 82px;
+    border-bottom: 3px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 54px;
+    align-items: center;
+  }
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 4.4vw, 52px);
+    line-height: 1.12;
+    font-weight: normal;
+    margin: 0 0 20px;
+    color: #FAF1DE;
+  }
+  .hero-lead {
+    font-size: 19px;
+    line-height: 1.58;
+    color: #DDD0B8;
+    margin: 0 0 18px;
+    font-style: italic;
+  }
+  .hero-body {
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #C7BFA9;
+    margin: 0 0 28px;
+    max-width: 560px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-family: var(--sans);
+    font-size: 12.8px;
+    color: #D2C3A3;
+    border-top: 1px solid rgba(223, 190, 116, 0.25);
+    padding-top: 18px;
+  }
+  .trust-strip span::before {
+    content: "✦ ";
+    color: var(--gold-light);
+  }
+  .hero-book-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  .book-3d {
+    width: min(370px, 90vw);
+    border-radius: 3px 8px 8px 3px;
+    box-shadow:
+      -12px 14px 32px rgba(0, 0, 0, 0.65),
+      -4px 0 0 #0B121A,
+      -8px 2px 0 #C5A053,
+      0 0 0 1px rgba(223, 190, 116, 0.35);
+    transform: perspective(1100px) rotateY(-8deg) rotateX(2deg);
+    transition: transform .35s ease;
+    display: block;
+  }
+  .book-3d:hover {
+    transform: perspective(1100px) rotateY(-2deg) rotateX(0deg);
+  }
+  .stage-caption {
+    margin-top: 16px;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: #C8B898;
+    text-align: center;
+  }
+
+  /* Sections */
+  section {
+    padding: 78px 24px;
+  }
+  section[id] {
+    scroll-margin-top: 76px;
+  }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+  .section-head {
+    text-align: center;
+    max-width: 740px;
+    margin: 0 auto 44px;
+  }
+  .section-kicker {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.18;
+    font-weight: normal;
+    color: var(--navy);
+    margin: 0 0 14px;
+  }
+  .section-desc {
+    font-family: var(--sans);
+    font-size: 15.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Interactive Flipbook Showcase */
+  .flipbook-section {
+    background: var(--paper);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .flipbook-shell {
+    background: var(--navy);
+    border: 1.5px solid var(--gold);
+    border-radius: 6px;
+    padding: 24px;
+    color: #F4EAD6;
+    box-shadow: 0 22px 54px rgba(17, 26, 37, 0.2);
+  }
+  .flipbook-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(182, 142, 66, 0.3);
+    margin-bottom: 18px;
+  }
+  .flipbook-title {
+    font-size: 18px;
+    color: #FAF0D8;
+  }
+  .flipbook-counter {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .flipbook-viewport {
+    background: #0C131C;
+    border-radius: 4px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 440px;
+    position: relative;
+  }
+  .flipbook-viewport img {
+    max-width: 100%;
+    max-height: 620px;
+    width: auto;
+    height: auto;
+    border-radius: 2px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  }
+  .flipbook-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .flipbook-caption {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: #D7CBB4;
+    flex: 1;
+    min-width: 240px;
+  }
+  .thumb-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(182, 142, 66, 0.22);
+  }
+  .thumb-btn {
+    background: #0C131C;
+    border: 1.5px solid rgba(182, 142, 66, 0.25);
+    border-radius: 3px;
+    padding: 3px;
+    cursor: pointer;
+    opacity: 0.72;
+    transition: all .15s;
+  }
+  .thumb-btn:hover, .thumb-btn.active {
+    opacity: 1;
+    border-color: var(--gold-light);
+    transform: translateY(-2px);
+  }
+  .thumb-btn img {
+    width: 100%;
+    height: 48px;
+    object-fit: cover;
+    display: block;
+    border-radius: 1px;
+  }
+  .sample-honesty {
+    margin-top: 16px;
+    font-family: var(--sans);
+    font-size: 12.8px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Process Grid */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 26px 24px;
+    position: relative;
+  }
+  .step-num {
+    font-size: 12px;
+    font-family: var(--sans);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--crimson);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: normal;
+    color: var(--navy);
+  }
+  .card p {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 14.3px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Craft / Anti-AI Pledge */
+  .pledge-band {
+    background: var(--navy);
+    color: #F4EBDA;
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+  }
+  .pledge-band .section-title { color: #FAF1DE; }
+  .pledge-band .section-kicker { color: var(--gold-light); }
+  .pledge-band .section-desc { color: #CFC3AB; }
+  .pledge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  .pledge-card {
+    background: rgba(255, 250, 240, 0.04);
+    border: 1px solid rgba(223, 190, 116, 0.35);
+    border-radius: 4px;
+    padding: 24px;
+  }
+  .pledge-card h3 {
+    color: var(--gold-light);
+    font-size: 19px;
+    font-weight: normal;
+    margin: 0 0 8px;
+  }
+  .pledge-card p {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: #D6CBB6;
+    margin: 0;
+    line-height: 1.62;
+  }
+
+  /* Holiday Gift Feature */
+  .gift-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    background: var(--card);
+    border: 1.5px solid var(--gold);
+    padding: 36px;
+    border-radius: 6px;
+  }
+  .gift-grid img {
+    width: 100%;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 30px rgba(17, 26, 37, 0.14);
+    border-radius: 3px;
+  }
+
+  /* Pricing */
+  .split-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 34px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .split-pill {
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--navy);
+  }
+  .split-pill.active {
+    background: var(--navy);
+    color: var(--gold-light);
+    border-color: var(--navy);
+    font-weight: 600;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+    align-items: stretch;
+  }
+  .tier {
+    background: var(--card);
+    border: 1.2px solid var(--border);
+    border-radius: 6px;
+    padding: 30px 26px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .tier.featured {
+    border: 2px solid var(--gold);
+    background: #FFFDF6;
+    box-shadow: 0 18px 40px rgba(17, 26, 37, 0.12);
+  }
+  .tier-badge {
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    background: var(--crimson);
+    color: #FFF8EA;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+  .tier h3 {
+    margin: 4px 0 6px;
+    font-size: 23px;
+    font-weight: normal;
+    color: var(--navy);
+  }
+  .tier-price {
+    font-size: 40px;
+    color: var(--navy);
+    line-height: 1.1;
+    margin: 10px 0 4px;
+  }
+  .tier-usd {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .tier-split {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--crimson);
+    background: #F7EFE4;
+    padding: 7px 11px;
+    border-radius: 3px;
+    margin: 12px 0 16px;
+  }
+  .tier ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px;
+    flex: 1;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: #393027;
+  }
+  .tier li {
+    padding: 6px 0 6px 20px;
+    position: relative;
+  }
+  .tier li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* Commission & Intake Form */
+  .intake-shell {
+    max-width: 820px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1.5px solid var(--gold);
+    border-radius: 6px;
+    padding: 36px;
+    box-shadow: 0 18px 46px rgba(17, 26, 37, 0.08);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .form-group.full { grid-column: 1 / -1; }
+  label {
+    font-family: var(--sans);
+    font-size: 12.8px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+  }
+  input, select, textarea {
+    font-family: var(--sans);
+    font-size: 14.5px;
+    padding: 11px 13px;
+    border: 1px solid #CBB998;
+    border-radius: 3px;
+    background: #FFFDF9;
+    color: var(--ink);
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid rgba(182, 142, 66, 0.45);
+    border-color: var(--gold);
+  }
+  .check-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .check-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--sans);
+    font-size: 13px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    padding: 6px 11px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .brief-output {
+    display: none;
+    margin-top: 22px;
+    background: #14202E;
+    color: #F4EAD6;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    padding: 22px;
+    font-family: var(--sans);
+  }
+  .brief-output pre {
+    background: #0B121B;
+    padding: 14px;
+    border-radius: 3px;
+    overflow-x: auto;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #E7D9BC;
+    white-space: pre-wrap;
+  }
+
+  /* FAQ */
+  .faq-list {
+    max-width: 820px;
+    margin: 0 auto;
+    display: grid;
+    gap: 12px;
+  }
+  details {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 20px;
+  }
+  summary {
+    font-size: 17px;
+    color: var(--navy);
+    cursor: pointer;
+    font-weight: 600;
+  }
+  details p {
+    margin: 12px 0 0;
+    font-family: var(--sans);
+    font-size: 14.3px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--navy);
+    color: #B8AE9A;
+    padding: 44px 24px;
+    border-top: 2px solid var(--gold);
+    font-family: var(--sans);
+    font-size: 13px;
+  }
+  .footer-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  /* Live Custom Cover Studio */
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.92fr;
+    gap: 36px;
+    align-items: center;
+    background: var(--card);
+    border: 1.5px solid var(--gold);
+    border-radius: 6px;
+    padding: 32px;
+    box-shadow: 0 18px 46px rgba(17, 26, 37, 0.08);
+  }
+  .swatch-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .swatch {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.22);
+  }
+  .swatch.active {
+    border-color: var(--gold);
+    transform: scale(1.1);
+  }
+  .preview-book-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  #live-cover-svg {
+    width: min(320px, 85vw);
+    height: auto;
+    border-radius: 3px 8px 8px 3px;
+    box-shadow: -10px 14px 30px rgba(17, 26, 37, 0.35), -4px 0 0 #0B121A, -7px 2px 0 #C5A053;
+    display: block;
+  }
+  @media (max-width: 860px) {
+    .hero-grid, .gift-grid, .form-grid, .studio-grid { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .flipbook-viewport { min-height: 260px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-ribbon">
+  <strong>Gifting your Dungeon Master for the holidays?</strong> Founding Digital Chronicles deliver in <strong>48–72 hours</strong>. Hardcover orders include an instant <strong>Personalized Printable Gift Certificate</strong> while your party perfects the print proof together.
+</div>
+
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="#">
+      <div class="brand-mark">❖</div>
+      <div class="brand-name">Campaign Heirlooms</div>
+    </a>
+    <nav>
+      <a href="#flipbook">Sample Book</a>
+      <a href="#preview-yours">Preview Your Cover</a>
+      <a href="#craft">Zero AI Art</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-gold btn-sm" href="#commission">Commission Yours</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Bespoke Archival Books for Tabletop Campaigns · English &amp; German</div>
+      <h1>A wedding album for an adventure that never physically happened—but genuinely mattered.</h1>
+      <p class="hero-lead">Five friends. Three years of Thursday nights. Hundreds of hours your DM poured into a world nobody else will ever see.</p>
+      <p class="hero-body">
+        Send us whatever your group already has—messy Discord logs, Google Docs, character sheets, inside jokes, maps, table photos, and secret letters to your DM. We transform them into a museum-grade chronicle, reviewed page-by-page by your party before a single copy is printed.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#commission">Start Your Chronicle — From €49</a>
+        <a class="btn btn-outline" href="downloads/The_Bell_of_Brinehollow_Sample_Heirloom.pdf" download>Download Full 28-Page Sample PDF</a>
+      </div>
+      <div class="trust-strip">
+        <span>Zero AI-generated artwork</span>
+        <span>Zero invented memories</span>
+        <span>Surprise-safe DM gift workflow</span>
+        <span>100% proof approval before printing</span>
+      </div>
+    </div>
+    <div class="hero-book-stage">
+      <img class="book-3d" src="assets/spreads/cover.jpg" alt="The Bell of Brinehollow — Sample Campaign Heirloom Hardcover">
+      <div class="stage-caption">
+        Actual rendered cover of our 28-page flagship sample volume, <em>The Bell of Brinehollow</em> (6&times;9&Prime; archival hardcover format).
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flipbook" class="flipbook-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-kicker">Inspect the Actual Craft</div>
+      <h2 class="section-title">Flip Through Our Flagship Sample Chronicle</h2>
+      <p class="section-desc">
+        Every spread below is rendered directly from our real 6&times;9&Prime; print-ready PDF engine—custom vector cartography, heraldic character dossiers, verbatim Discord quotes, wax-sealed artifacts, campaign almanac, and secret letters to the DM.
+      </p>
+    </div>
+
+    <div class="flipbook-shell">
+      <div class="flipbook-bar">
+        <div class="flipbook-title" id="fb-title">Front Cover</div>
+        <div class="flipbook-counter" id="fb-counter">Spread 1 of 12</div>
+      </div>
+      <div class="flipbook-viewport">
+        <img id="fb-img" src="assets/spreads/cover.jpg" alt="Sample book spread">
+      </div>
+      <div class="flipbook-controls">
+        <button class="btn btn-outline btn-sm" id="fb-prev" type="button">&larr; Previous Spread</button>
+        <div class="flipbook-caption" id="fb-caption"></div>
+        <button class="btn btn-gold btn-sm" id="fb-next" type="button">Next Spread &rarr;</button>
+      </div>
+      <div class="thumb-strip" id="fb-thumbs"></div>
+    </div>
+    <p class="sample-honesty">
+      <strong>Full transparency:</strong> <em>The Bell of Brinehollow</em> is an original fictional showcase campaign created by Campaign Heirlooms to demonstrate our typography, cartography, and print layout. Your book contains strictly your own group's real story.
+    </p>
+  </div>
+</section>
+
+<section id="preview-yours">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-kicker">Free Interactive Preview · Share in Your Party Chat</div>
+      <h2 class="section-title">See Your Own Campaign on the Cover Right Now</h2>
+      <p class="section-desc">Pitching the gift to your group in a secret Discord chat? Type your campaign details below to download a free custom cover mockup and copy a split-cost pitch message.</p>
+    </div>
+    <div class="studio-grid">
+      <div>
+        <div class="form-group">
+          <label for="pv-title">Your Campaign Title</label>
+          <input id="pv-title" type="text" value="Curse of the Crimson Tide" maxlength="46">
+        </div>
+        <div class="form-group">
+          <label for="pv-party">Your Party Name</label>
+          <input id="pv-party" type="text" value="The Broken Lanterns" maxlength="38">
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="pv-dm">Dungeon Master's Name</label>
+            <input id="pv-dm" type="text" value="Sarah" maxlength="28">
+          </div>
+          <div class="form-group">
+            <label for="pv-meta">Sessions &amp; Years</label>
+            <input id="pv-meta" type="text" value="52 Sessions · 2024 – 2026" maxlength="42">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Archival Cloth Binding Color</label>
+          <div class="swatch-row">
+            <button type="button" class="swatch active" data-bg1="#1D2D41" data-bg2="#0E1620" style="background:#14202E;" title="Midnight Navy"></button>
+            <button type="button" class="swatch" data-bg1="#4B1B20" data-bg2="#250B0E" style="background:#3C1418;" title="Oxblood Crimson"></button>
+            <button type="button" class="swatch" data-bg1="#1B3A2C" data-bg2="#0D1F17" style="background:#153024;" title="Deep Forest"></button>
+            <button type="button" class="swatch" data-bg1="#2A2826" data-bg2="#141312" style="background:#211F1D;" title="Obsidian Charcoal"></button>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;">
+          <button type="button" class="btn btn-gold btn-sm" id="pv-download-png">Download Cover Mockup (.png)</button>
+          <button type="button" class="btn btn-navy btn-sm" id="pv-copy-pitch">Copy Party Discord Pitch</button>
+        </div>
+        <p id="pv-status" style="font-family:var(--sans); font-size:12.5px; color:var(--crimson); margin:10px 0 0; min-height:18px;"></p>
+      </div>
+      <div class="preview-book-wrap">
+        <svg id="live-cover-svg" viewBox="0 0 600 900" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="pvGrad" cx="50%" cy="42%" r="68%">
+              <stop id="pvStop1" offset="0%" stop-color="#1D2D41"/>
+              <stop id="pvStop2" offset="100%" stop-color="#0E1620"/>
+            </radialGradient>
+            <pattern id="pvCloth" width="6" height="6" patternUnits="userSpaceOnUse">
+              <path d="M0,3 L6,3 M3,0 L3,6" stroke="#FAF2DF" stroke-opacity="0.06" stroke-width="0.7"/>
+            </pattern>
+          </defs>
+          <rect width="600" height="900" fill="url(#pvGrad)"/>
+          <rect width="600" height="900" fill="url(#pvCloth)"/>
+          <rect x="34" y="34" width="532" height="832" fill="none" stroke="#C8A152" stroke-width="2.2"/>
+          <rect x="44" y="44" width="512" height="812" fill="none" stroke="#C8A152" stroke-width="0.9" opacity="0.7"/>
+          <text id="svg-party" x="300" y="106" text-anchor="middle" font-family="Baskerville, Georgia, serif" font-size="16" letter-spacing="4" fill="#D5B266">THE BROKEN LANTERNS · CHRONICLE</text>
+          <text id="svg-title-1" x="300" y="176" text-anchor="middle" font-family="Baskerville, Georgia, serif" font-size="44" letter-spacing="2.5" fill="#F6E8C8">CURSE OF THE</text>
+          <text id="svg-title-2" x="300" y="228" text-anchor="middle" font-family="Baskerville, Georgia, serif" font-size="44" letter-spacing="2.5" fill="#F6E8C8">CRIMSON TIDE</text>
+          <line x1="175" y1="262" x2="275" y2="262" stroke="#C8A152" stroke-width="1.2"/>
+          <polygon points="300,253 310,262 300,271 290,262" fill="none" stroke="#C8A152" stroke-width="1.4"/>
+          <circle cx="300" cy="262" r="3" fill="#C8A152"/>
+          <line x1="325" y1="262" x2="425" y2="262" stroke="#C8A152" stroke-width="1.2"/>
+          <text id="svg-ded" x="300" y="302" text-anchor="middle" font-family="Baskerville, Georgia, serif" font-style="italic" font-size="21" fill="#DCCBA8">Prepared in Gratitude for Sarah</text>
+
+          <!-- Heraldic Astrolabe & d20 Crest -->
+          <g transform="translate(300,505)">
+            <circle cx="0" cy="0" r="126" fill="none" stroke="#C8A152" stroke-width="1.6" opacity="0.85"/>
+            <circle cx="0" cy="0" r="114" fill="none" stroke="#C8A152" stroke-width="0.9" stroke-dasharray="5 5" opacity="0.65"/>
+            <circle cx="0" cy="0" r="88" fill="none" stroke="#C8A152" stroke-width="1" opacity="0.45"/>
+            <polygon points="0,-142 7,-118 0,-124 -7,-118" fill="#E3C47C"/>
+            <polygon points="0,142 7,118 0,124 -7,118" fill="#E3C47C"/>
+            <polygon points="-142,0 -118,-7 -124,0 -118,7" fill="#E3C47C"/>
+            <polygon points="142,0 118,-7 124,0 118,7" fill="#E3C47C"/>
+            <!-- Open book & geometric d20 -->
+            <polygon points="0,-64 56,-32 56,32 0,64 -56,32 -56,-32" fill="rgba(12,18,26,0.55)" stroke="#E3C47C" stroke-width="2.2"/>
+            <polygon points="0,-42 42,26 -42,26" fill="none" stroke="#C8A152" stroke-width="1.6"/>
+            <line x1="0" y1="-64" x2="0" y2="-42" stroke="#C8A152" stroke-width="1.2"/>
+            <line x1="56" y1="-32" x2="0" y2="-42" stroke="#C8A152" stroke-width="1.2"/>
+            <line x1="-56" y1="-32" x2="0" y2="-42" stroke="#C8A152" stroke-width="1.2"/>
+            <line x1="56" y1="32" x2="42" y2="26" stroke="#C8A152" stroke-width="1.2"/>
+            <line x1="-56" y1="32" x2="-42" y2="26" stroke="#C8A152" stroke-width="1.2"/>
+            <line x1="0" y1="64" x2="42" y2="26" stroke="#C8A152" stroke-width="1.2"/>
+            <line x1="0" y1="64" x2="-42" y2="26" stroke="#C8A152" stroke-width="1.2"/>
+            <text x="0" y="14" text-anchor="middle" font-family="Baskerville, Georgia, serif" font-size="30" font-weight="bold" fill="#F0D48C">20</text>
+          </g>
+
+          <text id="svg-meta" x="300" y="772" text-anchor="middle" font-family="Baskerville, Georgia, serif" font-size="16" letter-spacing="3.2" fill="#CFA95B">52 SESSIONS · 2024 – 2026</text>
+          <text x="300" y="810" text-anchor="middle" font-family="Baskerville, Georgia, serif" font-size="13.5" letter-spacing="4.2" fill="#A6967A">CAMPAIGN HEIRLOOMS · ARCHIVAL EDITION</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-kicker">Zero Prior Software Required</div>
+      <h2 class="section-title">From Scattered Notes to Bookshelf Heirloom in Four Steps</h2>
+      <p class="section-desc">You don't need years of audio recordings or a spotless campaign wiki. Most of our favorite books start as chaotic Discord channels and half-finished Google Docs.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="card">
+        <div class="step-num">Step 01</div>
+        <h3>Drop In Whatever You Have</h3>
+        <p>Upload Discord channel exports, Google Docs, Roll20/Foundry logs, character sheets, hand-drawn maps, player art, table photos, or simply fill out our 15-minute memory prompts.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">Step 02</div>
+        <h3>Protect the Surprise</h3>
+        <p>Gifting this to your DM? We give your party a private contribution checklist so every player can submit inside jokes, favorite moments, and secret thank-you letters without tipping off your DM.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">Step 03</div>
+        <h3>Approve Every Single Page</h3>
+        <p>Within 48–72 hours of receiving your materials, your group receives the full 6&times;9&Prime; digital chronicle proof. Two full revision rounds are included so every name, spell, and joke is exact.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">Step 04</div>
+        <h3>Bound &amp; Shipped Locally</h3>
+        <p>Once your party signs off, we send press-ready files to regional hardcover printers in the US or EU (no surprise customs delays) and deliver archival copies built to last decades.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="craft" class="pledge-band">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-kicker">Our Craft &amp; AI Transparency Pledge</div>
+      <h2 class="section-title">How We Respect Your Table—and the TTRPG Community</h2>
+      <p class="section-desc">We believe you deserve complete honesty about how your book is made. No hidden gimmicks, no generic fantasy slop, and zero shortcuts with your memories.</p>
+    </div>
+    <div class="pledge-grid">
+      <div class="pledge-card">
+        <h3>Zero AI-Generated Artwork</h3>
+        <p>We never generate AI character portraits or fantasy illustrations. Every visual is either your party's own human-created art/maps/photos or classical typography, bespoke vector cartography, and public-domain engravings.</p>
+      </div>
+      <div class="pledge-card">
+        <h3>Zero Invented Memories</h3>
+        <p>We never pad your story with fabricated scenes or hallucinated lore. Every quote, NPC, disaster, and triumph is strictly grounded in what your party actually submitted—and verified by you before print.</p>
+      </div>
+      <div class="pledge-card">
+        <h3>Honest Workflow Disclosure</h3>
+        <p>We use AI-assisted editorial structuring and bespoke archival typesetting automation to turn raw notes into a finished volume at an accessible price—never falsely promising a team of human ghostwriters.</p>
+      </div>
+      <div class="pledge-card">
+        <h3>Private Local Hardware &amp; Purge</h3>
+        <p>Your private Discord chats and personal letters can be processed locally on our private studio machines, are never used to train AI models, and are permanently deleted 30 days after final delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="gift-grid">
+      <div>
+        <div class="section-kicker">Ready Before Christmas or Your Final Session</div>
+        <h2 class="section-title" style="text-align:left; font-size:32px;">Hand Them Something Unforgettable Immediately</h2>
+        <p style="font-family:var(--sans); color:var(--muted); font-size:15px;">
+          Physical hardcover printing and shipping take 10–16 business days after proof approval. Need to present your gift next week—or want your DM to help finalize the book after the surprise?
+        </p>
+        <p style="font-family:var(--sans); color:var(--muted); font-size:15px;">
+          Every Hardcover and Party order includes a personalized, frameable <strong>Keepsake Commission Certificate PDF</strong> delivered within 24 hours—ready to print on heavy stock, seal in an envelope, and hand to your DM right away.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a class="btn btn-navy" href="#commission">Reserve With Instant Gift Certificate</a>
+          <a class="btn btn-outline-dark" href="downloads/Campaign_Heirlooms_Gift_Certificate.pdf" download>Inspect Sample Certificate PDF</a>
+        </div>
+      </div>
+      <div>
+        <img src="assets/spreads/cert.jpg" alt="Printable Keepsake Commission Certificate">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background:var(--paper); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-kicker">Founding Editions · Transparent Pricing</div>
+      <h2 class="section-title">Split Across Your Party, It Costs Less Than One Dinner</h2>
+      <p class="section-desc">Start risk-free with the €49 Founding Digital Chronicle—or go straight to museum-grade hardcover. Every digital order carries 100% upgrade credit toward print.</p>
+    </div>
+
+    <div class="split-bar">
+      <span>Show cost per player splitting the gift:</span>
+      <button class="split-pill" data-split="1" type="button">Solo (1)</button>
+      <button class="split-pill" data-split="4" type="button">4 Players</button>
+      <button class="split-pill active" data-split="5" type="button">5 Players</button>
+      <button class="split-pill" data-split="6" type="button">6 Players</button>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="tier">
+        <h3>Founding Digital Chronicle</h3>
+        <div class="tier-price">€49</div>
+        <div class="tier-usd">Approx. $53 USD · One-time · VAT included</div>
+        <div class="tier-split" data-price="49">Just €9.80 / player split 5 ways</div>
+        <ul>
+          <li>Complete bespoke 6&times;9&Prime; print-ready PDF chronicle</li>
+          <li>48–72 hour turnaround after materials arrive</li>
+          <li>Instant Personalized Printable Gift Certificate</li>
+          <li>Includes character dossiers, quote hall of fame, inside jokes &amp; DM letters</li>
+          <li>Two full rounds of group revisions included</li>
+          <li><strong>100% Upgrade Credit:</strong> Full €49 credited toward any Hardcover edition within 90 days</li>
+        </ul>
+        <button class="btn btn-navy select-tier" data-tier="digital_founding" type="button">Start Digital Chronicle — €49</button>
+      </div>
+
+      <div class="tier featured">
+        <div class="tier-badge">Most Popular · DM Gift</div>
+        <h3>The Hardcover Heirloom</h3>
+        <div class="tier-price">€149</div>
+        <div class="tier-usd">Approx. $162 USD · 1 Hardcover + Digital · Shipping included</div>
+        <div class="tier-split" data-price="149">Just €29.80 / player split 5 ways</div>
+        <ul>
+          <li><strong>1 custom 6&times;9&Prime; Casewrap Hardcover</strong> (up to 140 pages included) printed in rich color on 70# archival paper</li>
+          <li>Full Digital Chronicle PDF + Instant Printable Gift Certificate</li>
+          <li>Custom campaign emblem &amp; regional coastal/overland journey map</li>
+          <li>Two full proof revision rounds before press</li>
+          <li>Printed regionally in US or EU · tracked delivery included (+€15 per extra 40p above 140p)</li>
+          <li><strong>Zero-Risk Proof Guarantee:</strong> Love the digital proof before we print, or 100% refund</li>
+        </ul>
+        <button class="btn btn-gold select-tier" data-tier="hardcover_heirloom" type="button">Commission Hardcover — €149</button>
+      </div>
+
+      <div class="tier">
+        <h3>Full Party Edition (6 Copies)</h3>
+        <div class="tier-price">€399</div>
+        <div class="tier-usd">Approx. $435 USD · 6 Hardcovers + Digital · Shipping included</div>
+        <div class="tier-split" data-price="399">€66.50 / copy for the whole table</div>
+        <ul>
+          <li><strong>6 identical bespoke 6&times;9&Prime; Hardcovers</strong> (up to 140 pages included) — one for the DM and every player</li>
+          <li>Additional copies available at €49 each (+€60 per extra 40p above 140p for all 6 copies)</li>
+          <li>Full Digital Chronicle PDF + Instant Printable Gift Certificate</li>
+          <li>Custom party dedication, campaign almanac &amp; secret DM letters appendix</li>
+          <li>Two full proof revision rounds before press</li>
+          <li>Zero-Risk Proof Guarantee before printing begins</li>
+        </ul>
+        <button class="btn btn-navy select-tier" data-tier="party_edition_6" type="button">Commission Party 6-Pack — €399</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="commission">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-kicker">Begin Your Keepsake</div>
+      <h2 class="section-title">Start Your Campaign Commission</h2>
+      <p class="section-desc">Tell us the basics of your campaign below. You don't need your files organized yet—we'll guide your party through a 15-minute surprise-safe collection step immediately.</p>
+    </div>
+
+    <div class="intake-shell">
+      <form id="commission-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="tier">Selected Edition</label>
+            <select id="tier" name="tier" required>
+              <option value="digital_founding">Founding Digital Chronicle — €49</option>
+              <option value="hardcover_heirloom" selected>The Hardcover Heirloom (1 Copy + Digital) — €149</option>
+              <option value="party_edition_6">Full Party Edition (6 Hardcovers + Digital) — €399</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="language">Book Language</label>
+            <select id="language" name="language">
+              <option value="English" selected>English</option>
+              <option value="German">Deutsch (German)</option>
+              <option value="Bilingual">Mixed / Bilingual</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="campaign_name">Campaign or Party Name</label>
+            <input id="campaign_name" name="campaign_name" type="text" placeholder="e.g., The Salt-Bound Five / Curse of Brinehollow" required>
+          </div>
+          <div class="form-group">
+            <label for="dm_name">Dungeon Master's Name (for Dedication)</label>
+            <input id="dm_name" name="dm_name" type="text" placeholder="e.g., Marcus" required>
+          </div>
+          <div class="form-group">
+            <label for="contact_email">Your Email (DM is NEVER contacted if surprise)</label>
+            <input id="contact_email" name="contact_email" type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="surprise">Is This a Surprise Gift for Your DM?</label>
+            <select id="surprise" name="surprise">
+              <option value="Yes — protect the surprise" selected>Yes — keep it completely secret from the DM</option>
+              <option value="No — collaborative project with DM">No — we're building this together with our DM</option>
+              <option value="I am the DM gifting my players">I am the DM gifting this to my players</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="duration">Campaign Length &amp; Party Size</label>
+            <input id="duration" name="duration" type="text" placeholder="e.g., 2.5 years, ~55 sessions, 5 players">
+          </div>
+          <div class="form-group">
+            <label for="target_date">Target Gift / Presentation Date</label>
+            <input id="target_date" name="target_date" type="text" placeholder="e.g., Dec 24 (certificate) / Jan 2027 (book)">
+          </div>
+          <div class="form-group full">
+            <label>What materials does your group have? (Check all that apply)</label>
+            <div class="check-grid">
+              <label class="check-chip"><input type="checkbox" name="mat" value="Discord chat / quote channel" checked> Discord logs / quotes</label>
+              <label class="check-chip"><input type="checkbox" name="mat" value="Google Docs / session notes" checked> Session notes / Google Docs</label>
+              <label class="check-chip"><input type="checkbox" name="mat" value="Character sheets"> Character sheets</label>
+              <label class="check-chip"><input type="checkbox" name="mat" value="Player artwork / maps / photos"> Player art / maps / photos</label>
+              <label class="check-chip"><input type="checkbox" name="mat" value="Mostly memories (need guided prompts)"> Mostly memories (send prompts)</label>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label for="highlight">Tell us one unforgettable moment or inside joke from your table (optional)</label>
+            <textarea id="highlight" name="highlight" rows="3" placeholder="e.g., We spent 42 minutes checking an unlocked door for traps, or adopted a three-legged seagull..."></textarea>
+          </div>
+        </div>
+        <button class="btn btn-gold" style="width:100%; font-size:15.5px; padding:15px;" type="submit" id="submit-btn">
+          Continue to Secure Commission &amp; Intake Pack &rarr;
+        </button>
+        <p style="font-family:var(--sans); font-size:12.5px; color:var(--muted); text-align:center; margin:12px 0 0;">
+          Nothing is ever printed until your group approves the final digital proof. 100% pre-print satisfaction guarantee.
+        </p>
+      </form>
+
+      <div class="brief-output" id="brief-output">
+        <div style="font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold-light); margin-bottom:6px;">
+          Commission Brief Ready
+        </div>
+        <h3 style="margin:0 0 8px; font-weight:normal; font-family:var(--serif); font-size:24px; color:#FAF1DE;" id="brief-heading">Your Campaign Intake Pack</h3>
+        <p style="font-size:14px; color:#D8CCB5; margin:0 0 14px;" id="brief-instructions"></p>
+        <pre id="brief-text"></pre>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+          <a class="btn btn-gold btn-sm" id="stripe-go-btn" href="#" target="_blank" rel="noopener" style="display:none;">Proceed to Stripe Checkout &rarr;</a>
+          <a class="btn btn-gold btn-sm" id="email-brief-btn" href="#">Send Commission Brief via Email &rarr;</a>
+          <button class="btn btn-outline btn-sm" id="copy-brief-btn" type="button">Copy Brief</button>
+          <button class="btn btn-outline btn-sm" id="download-brief-btn" type="button">Download (.txt)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-kicker">Honest Answers</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Our notes are chaotic, incomplete, or scattered across three years of Discord. Will that work?</summary>
+        <p>Yes—that is literally why Campaign Heirlooms exists. You don't need pristine prose or session audio. Even bullet points, a #quotes Discord channel, character sheets, and 15-minute memory prompts filled out by each player are enough for us to craft a deeply personal, hilarious, emotionally faithful chronicle—without ever inventing fake events.</p>
+      </details>
+      <details>
+        <summary>Do you use generative AI artwork?</summary>
+        <p>No—never. We respect the tabletop community's stance on generative art completely. We showcase your party's own real artwork, hand-drawn maps, and table photos alongside classic literary typography, bespoke vector cartography/heraldry, and properly licensed public-domain ornaments.</p>
+      </details>
+      <details>
+        <summary>What if we played an official Dungeons &amp; Dragons module (like Curse of Strahd)?</summary>
+        <p>Your book is commissioned strictly as a private, non-commercial personal keepsake for your group (never sold publicly or listed in bookstores), and focuses on your characters' actual journey, table quotes, decisions, and letters—not reproducing copyrighted publisher rulebooks.</p>
+      </details>
+      <details>
+        <summary>How do you protect the surprise if we're gifting this to our Dungeon Master?</summary>
+        <p>When you mark your commission as a surprise gift, we communicate exclusively with the organizing player(s) and give you a private contribution template to share in your DM-free group chat. We never email, tag, or contact your DM.</p>
+      </details>
+      <details>
+        <summary>Where do you print and ship? What about customs or VAT?</summary>
+        <p>Hardcovers are printed on demand through regional professional bookbinders in the United States and the European Union—so US parties receive US-printed books and EU parties receive EU-printed books, avoiding cross-border customs delays. Shipping is included in our Hardcover and Party tiers.</p>
+      </details>
+      <details>
+        <summary>What if we want changes after seeing the first draft?</summary>
+        <p>Nothing goes to print without your explicit written approval. Every edition includes two full rounds of editorial and layout revisions. If you aren't genuinely delighted with your digital proof before we send it to press, we refund 100% of your payment.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong style="color:#FAF0D8; letter-spacing:0.12em; text-transform:uppercase;">Campaign Heirlooms</strong><br>
+      Bespoke Tabletop Campaign Chronicles · Crafted in Germany · Shipped Worldwide<br>
+      <span style="font-size:12px; color:#8F8573;">Independent bespoke book service. Not affiliated with, endorsed by, or sponsored by Wizards of the Coast LLC or Hasbro, Inc.</span>
+    </div>
+    <div style="text-align:right;">
+      <span style="color:#DFBE74;">Zero AI Art · Zero Invented Lore · 30-Day Data Purge</span><br>
+      <span style="font-size:12px; color:#C8BFA8;">
+        <a href="legal.html#impressum" style="color:#DFBE74;">Impressum (§ 5 DDG)</a> ·
+        <a href="legal.html#terms" style="color:#DFBE74;">Terms &amp; Withdrawal</a> ·
+        <a href="legal.html#privacy" style="color:#DFBE74;">Privacy (GDPR)</a> ·
+        <a href="mailto:alexander.monas+heirlooms@gmail.com" style="color:#DFBE74;">Contact / Commissions</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const SLIDES = [{"key": "cover", "title": "Front Cover \u00b7 Archival Midnight Navy & Gold", "caption": "6\u00d79 hardcover edition with custom vector astrolabe & sunken-bell heraldry. Zero AI art.", "src": "assets/spreads/cover.jpg"}, {"key": "dedication", "title": "Pages 4\u20135 \u00b7 Dedication to the DM & Table of Contents", "caption": "Opening letter from five friends to their Dungeon Master, paired with classical literary contents.", "src": "assets/spreads/dedication.jpg"}, {"key": "map", "title": "Pages 6\u20137 \u00b7 Bespoke Double-Page Cartography", "caption": "Hand-crafted vector map of Brinehollow Reach tracing the party's exact path from Session 1 to Session 64.", "src": "assets/spreads/map.jpg"}, {"key": "characters", "title": "Pages 8\u20139 \u00b7 Dramatis Personae", "caption": "Character dossiers with bespoke vector emblems, signature relics, iconic quotes, and real table memories.", "src": "assets/spreads/characters.jpg"}, {"key": "act1", "title": "Pages 12\u201313 \u00b7 Act I & Discord Hall of Fame", "caption": "Illuminated chapter opening paired with verbatim timestamped Discord quotes preserved forever.", "src": "assets/spreads/act1.jpg"}, {"key": "writ", "title": "Pages 14\u201315 \u00b7 The Skillet Incident & Confiscation Writ", "caption": "Narrative chronicle paired with an in-world archival facsimile artifact and crimson wax seal.", "src": "assets/spreads/writ.jpg"}, {"key": "harlen", "title": "Pages 16\u201317 \u00b7 Old Harlen's Crossing & In Memoriam", "caption": "Preserving both the humor and the genuine heartbreak of beloved NPCs lost along the way.", "src": "assets/spreads/harlen.jpg"}, {"key": "vow", "title": "Pages 20\u201321 \u00b7 Thorn's Watchtower Vow & The Decisive Nat 20", "caption": "The speech that silenced the table\u2014and the exact midnight Persuasion roll that saved the harbor.", "src": "assets/spreads/vow.jpg"}, {"key": "almanac", "title": "Pages 24\u201325 \u00b7 Sacred Scroll of Inside Jokes & Campaign Almanac", "caption": "Out-of-context table quotes, campaign statistics, unlocked doors defeated, and end-of-campaign superlatives.", "src": "assets/spreads/almanac.jpg"}, {"key": "letters", "title": "Pages 26\u201327 \u00b7 Secret Letters to Our Dungeon Master", "caption": "Personal letters gathered in secret from each player\u2014the emotional centerpiece of the book.", "src": "assets/spreads/letters.jpg"}, {"key": "wrap", "title": "Press-Ready Hardcover Casewrap (Back \u00b7 Spine \u00b7 Front)", "caption": "Full 14.125\u00d710.5 in print-ready wrap engineered for regional EU & US hardcover binding.", "src": "assets/spreads/wrap.jpg"}, {"key": "cert", "title": "Instant Printable Keepsake Gift Certificate", "caption": "Delivered within 24 hours so you can gift it on Christmas morning or at your final session while the proof is perfected.", "src": "assets/spreads/cert.jpg"}];
+const CHECKOUT_CFG = {"mode": "PREVIEW", "links": {}};
+let currentSlide = 0;
+
+function renderSlide(idx) {
+  currentSlide = (idx + SLIDES.length) % SLIDES.length;
+  const s = SLIDES[currentSlide];
+  document.getElementById('fb-title').textContent = s.title;
+  document.getElementById('fb-counter').textContent = `Spread ${currentSlide + 1} of ${SLIDES.length}`;
+  document.getElementById('fb-img').src = s.src;
+  document.getElementById('fb-img').alt = s.title;
+  document.getElementById('fb-caption').textContent = s.caption;
+  document.querySelectorAll('.thumb-btn').forEach((b, i) => b.classList.toggle('active', i === currentSlide));
+}
+
+const thumbsEl = document.getElementById('fb-thumbs');
+SLIDES.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'thumb-btn' + (i === 0 ? ' active' : '');
+  b.title = s.title;
+  b.innerHTML = `<img src="${s.src}" alt="${s.title}" loading="lazy">`;
+  b.addEventListener('click', () => renderSlide(i));
+  thumbsEl.appendChild(b);
+});
+document.getElementById('fb-prev').addEventListener('click', () => renderSlide(currentSlide - 1));
+document.getElementById('fb-next').addEventListener('click', () => renderSlide(currentSlide + 1));
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'ArrowRight') renderSlide(currentSlide + 1);
+  if (e.key === 'ArrowLeft') renderSlide(currentSlide - 1);
+});
+renderSlide(0);
+
+// Live Cover Preview Studio
+function wrapCoverTitle(raw) {
+  const words = (raw || 'Your Campaign').trim().toUpperCase().split(/\s+/);
+  if (words.length <= 2 || raw.length <= 16) return [words.join(' '), ''];
+  const mid = Math.ceil(words.length / 2);
+  return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
+}
+
+function updateCoverPreview() {
+  const title = document.getElementById('pv-title').value.trim() || 'Your Campaign';
+  const party = document.getElementById('pv-party').value.trim() || 'Your Party';
+  const dm = document.getElementById('pv-dm').value.trim() || 'Our Dungeon Master';
+  const meta = document.getElementById('pv-meta').value.trim() || 'Archival Edition';
+  const [l1, l2] = wrapCoverTitle(title);
+  const t1 = document.getElementById('svg-title-1');
+  const t2 = document.getElementById('svg-title-2');
+  const fs = Math.max(l1.length, l2.length) > 16 ? 34 : 42;
+  t1.setAttribute('font-size', fs);
+  t2.setAttribute('font-size', fs);
+  t1.textContent = l1;
+  t2.textContent = l2;
+  t1.setAttribute('y', l2 ? '176' : '202');
+  document.getElementById('svg-party').textContent = (party + ' · CHRONICLE').toUpperCase();
+  document.getElementById('svg-ded').textContent = `Prepared in Gratitude for ${dm}`;
+  document.getElementById('svg-meta').textContent = meta.toUpperCase();
+}
+
+['pv-title', 'pv-party', 'pv-dm', 'pv-meta'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateCoverPreview);
+});
+
+document.querySelectorAll('.swatch').forEach(sw => {
+  sw.addEventListener('click', () => {
+    document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active'));
+    sw.classList.add('active');
+    document.getElementById('pvStop1').setAttribute('stop-color', sw.dataset.bg1);
+    document.getElementById('pvStop2').setAttribute('stop-color', sw.dataset.bg2);
+  });
+});
+
+document.getElementById('pv-download-png').addEventListener('click', () => {
+  const svgEl = document.getElementById('live-cover-svg');
+  const xml = new XMLSerializer().serializeToString(svgEl);
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 900;
+    canvas.height = 1350;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, 900, 1350);
+    const a = document.createElement('a');
+    const clean = (document.getElementById('pv-title').value || 'campaign').replace(/[^a-z0-9]/gi, '_');
+    a.download = `Campaign_Heirloom_Cover_${clean}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    document.getElementById('pv-status').textContent = 'Cover PNG downloaded — drop it straight into your party Discord chat!';
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+});
+
+document.getElementById('pv-copy-pitch').addEventListener('click', () => {
+  const title = document.getElementById('pv-title').value.trim() || 'our campaign';
+  const dm = document.getElementById('pv-dm').value.trim() || 'our DM';
+  const pitch = `Hey everyone! I found a zero-AI-art custom book service (Campaign Heirlooms) that turns messy campaign notes, Discord quotes & inside jokes into a real hardcover keepsake for ${dm}. If 5 of us chip in for the €149 hardcover, it's €29.80 each (and they send a printable Gift Certificate within 24h). Look at this preview cover for "${title}" — who's in? https://subtract0.github.io/campaign-heirlooms/`;
+  navigator.clipboard.writeText(pitch).then(() => {
+    document.getElementById('pv-status').textContent = 'Party pitch copied! Paste it into your DM-free group chat with your cover PNG.';
+  }).catch(() => {
+    document.getElementById('pv-status').textContent = pitch;
+  });
+});
+
+updateCoverPreview();
+
+// Party split calculator
+document.querySelectorAll('.split-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.split-pill').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    const n = parseInt(btn.dataset.split, 10);
+    document.querySelectorAll('.tier-split').forEach(el => {
+      const price = parseFloat(el.dataset.price);
+      if (price === 399) {
+        el.textContent = n === 1 ? '€66.50 / hardcover across 6 identical copies' : `€${(price / Math.max(n, 1)).toFixed(2)} / person for ${n} splitting 6 hardcovers`;
+      } else {
+        el.textContent = n === 1 ? `€${price} total · one-time commission` : `Just €${(price / n).toFixed(2)} / player split ${n} ways`;
+      }
+    });
+  });
+});
+
+// Select tier buttons scroll to commission form
+document.querySelectorAll('.select-tier').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tierVal = btn.dataset.tier;
+    document.getElementById('tier').value = tierVal;
+    document.getElementById('commission').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// Commission form handler
+document.getElementById('commission-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const tier = fd.get('tier');
+  const mats = fd.getAll('mat').join(', ') || 'Not specified';
+  const tierLabels = {
+    digital_founding: 'Founding Digital Chronicle (€49)',
+    hardcover_heirloom: 'The Hardcover Heirloom — 1 Copy + Digital (€149)',
+    party_edition_6: 'Full Party Edition — 6 Hardcovers + Digital (€399)'
+  };
+  const summary = [
+    '=== CAMPAIGN HEIRLOOMS COMMISSION BRIEF ===',
+    `Edition: ${tierLabels[tier] || tier}`,
+    `Language: ${fd.get('language')}`,
+    `Campaign / Party: ${fd.get('campaign_name')}`,
+    `Dungeon Master: ${fd.get('dm_name')}`,
+    `Organizer Email: ${fd.get('contact_email')}`,
+    `Surprise Mode: ${fd.get('surprise')}`,
+    `Duration & Party: ${fd.get('duration') || 'TBD'}`,
+    `Target Gift Date: ${fd.get('target_date') || 'Flexible'}`,
+    `Available Materials: ${mats}`,
+    `Favorite Moment / Joke: ${fd.get('highlight') || 'To be added in party intake'}`,
+    `Created: ${new Date().toISOString()}`,
+    '==========================================='
+  ].join('\n');
+
+  const outBox = document.getElementById('brief-output');
+  const goBtn = document.getElementById('stripe-go-btn');
+  const instr = document.getElementById('brief-instructions');
+  document.getElementById('brief-text').textContent = summary;
+
+  const emailBtn = document.getElementById('email-brief-btn');
+  const mailSubj = encodeURIComponent(`Campaign Heirloom Commission: ${fd.get('campaign_name')}`);
+  const mailBody = encodeURIComponent(summary);
+  emailBtn.href = `mailto:alexander.monas+heirlooms@gmail.com?subject=${mailSubj}&body=${mailBody}`;
+
+  const liveLink = CHECKOUT_CFG.links && CHECKOUT_CFG.links[tier] && CHECKOUT_CFG.links[tier].url;
+  if (liveLink) {
+    goBtn.href = liveLink;
+    goBtn.style.display = 'inline-flex';
+    emailBtn.className = 'btn btn-outline btn-sm';
+    instr.textContent = 'Your campaign brief is ready. Click "Proceed to Stripe Checkout" to complete payment—we will send your private DM-safe material upload link immediately. You can also email us your brief right away.';
+  } else {
+    goBtn.style.display = 'none';
+    emailBtn.className = 'btn btn-gold btn-sm';
+    instr.textContent = 'Click "Send Commission Brief via Email" (or copy/download below) to lock in your founding slot—we will reply within hours with your private Stripe invoice & DM-safe party upload link.';
+  }
+
+  outBox.style.display = 'block';
+  outBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  document.getElementById('copy-brief-btn').onclick = () => {
+    navigator.clipboard.writeText(summary).then(() => {
+      document.getElementById('copy-brief-btn').textContent = 'Copied!';
+      setTimeout(() => document.getElementById('copy-brief-btn').textContent = 'Copy Commission Brief', 2000);
+    });
+  };
+  document.getElementById('download-brief-btn').onclick = () => {
+    const blob = new Blob([summary], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Campaign_Heirlooms_Brief_${(fd.get('campaign_name') || 'campaign').replace(/[^a-z0-9]/gi, '_')}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+});
+</script>
+</body>
+</html>
